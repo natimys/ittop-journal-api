@@ -64,7 +64,9 @@ class _ExerciseTypeResource(Resource):
     async def get_deleted(self, group_id: int, page: int = 1) -> list[Exercise]:
         return await self._resource.list(group_id, ExerciseStatus.DELETED, self._type, page)
 
-    def iter_all(self, group_id: int, status: ExerciseStatus | int, **kwargs: Any) -> AsyncIterator[Exercise]:
+    def iter_all(
+        self, group_id: int, status: ExerciseStatus | int, **kwargs: Any
+    ) -> AsyncIterator[Exercise]:
         return self._resource.iter_all(group_id, status, self._type, **kwargs)
 
 
@@ -86,7 +88,9 @@ class ExerciseResource(Resource):
             Exercise,
             await self._transport.request(
                 "GET", "/homework/operations/list",
-                params={"group_id": group_id, "status": int(status), "type": int(type), "page": page},
+                params={
+                    "group_id": group_id, "status": int(status), "type": int(type), "page": page
+                },
             ),
         )  # type: ignore[return-value]
 
@@ -96,7 +100,9 @@ class ExerciseResource(Resource):
     ) -> AsyncIterator[Exercise]:
         """Yield records sequentially; retry 429 with Retry-After or exponential backoff."""
         if start_page < 1 or delay < 0 or max_retries < 0:
-            raise ValueError("start_page must be positive; delay and max_retries must be non-negative")
+            raise ValueError(
+                "start_page must be positive; delay and max_retries must be non-negative"
+            )
         page = start_page
         seen_pages: set[tuple[int, ...]] = set()
         while True:
