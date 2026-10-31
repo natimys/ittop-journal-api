@@ -9,6 +9,7 @@ build/
 dist/
 
 # Local credentials and tool state
+.env
 .aws/
 .codex/
 .agents/
