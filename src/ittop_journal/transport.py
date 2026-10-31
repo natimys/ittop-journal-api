@@ -103,5 +103,6 @@ class JournalTransport:
         else:
             error_type = APIError
         return error_type(
-            message, status_code=response.status_code, method=method, url=path, response=payload
+            message, status_code=response.status_code, method=method, url=path, response=payload,
+            retry_after=response.headers.get("Retry-After"),
         )

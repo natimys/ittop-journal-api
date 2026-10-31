@@ -9,6 +9,7 @@ import httpx
 from .resources import (
     AttendanceResource,
     AuthResource,
+    ExerciseResource,
     FeedbackResource,
     GradesResource,
     RatingsResource,
@@ -43,6 +44,7 @@ class JournalClient:
             client=http_client,
         )
         self.auth = AuthResource(self._transport)
+        self.exercise = ExerciseResource(self._transport)
         self.user = UserResource(self._transport)
         self.schedule = ScheduleResource(self._transport)
         self.grades = GradesResource(self._transport)

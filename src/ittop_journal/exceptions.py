@@ -20,11 +20,13 @@ class APIError(JournalError):
         method: str | None = None,
         url: str | None = None,
         response: Any = None,
+        retry_after: str | None = None,
     ) -> None:
         self.status_code = status_code
         self.method = method
         self.url = url
         self.response = response
+        self.retry_after = retry_after
         location = f" {method} {url}" if method and url else ""
         status = f" [{status_code}]" if status_code is not None else ""
         super().__init__(f"{message}{status}{location}")

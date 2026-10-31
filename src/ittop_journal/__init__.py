@@ -13,6 +13,8 @@ from .exceptions import (
 from .models import (
     AuthToken,
     EvaluationLesson,
+    Exercise,
+    HomeworkStudent,
     Feedback,
     MetricPoint,
     RatingEntry,
@@ -20,6 +22,7 @@ from .models import (
     UserInfo,
     VisitRecord,
 )
+from .resources import ExerciseResource, ExerciseStatus, ExerciseType
 
 __all__ = [
     "APIError",
@@ -27,9 +30,14 @@ __all__ = [
     "AuthenticationError",
     "AuthorizationError",
     "EvaluationLesson",
+    "Exercise",
+    "ExerciseResource",
+    "ExerciseStatus",
+    "ExerciseType",
     "Feedback",
     "JournalClient",
     "JournalError",
+    "HomeworkStudent",
     "MetricPoint",
     "NotFoundError",
     "RateLimitError",

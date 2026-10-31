@@ -13,6 +13,7 @@ not be exposed by the browser tooling.
 | Method | Path | SDK |
 |---|---|---|
 | POST | `/auth/login` | `client.auth.login()` |
+| GET | `/homework/operations/list?page=1&status=3&type=0&group_id=3` | `client.exercise.list()` |
 | GET | `/schedule/operations/get-by-date?date_filter=YYYY-MM-DD` | `client.schedule.get_by_date()` |
 | GET | `/schedule/operations/get-by-date-range?date_start=YYYY-MM-DD&date_end=YYYY-MM-DD` | `client.schedule.get_by_date_range()` |
 | GET | `/settings/user-info` | `client.user.get_info()` |
@@ -28,6 +29,11 @@ not be exposed by the browser tooling.
 The schedule range route and its `date_start` / `date_end` query parameters were observed in the
 authenticated web application's weekly calendar request. Both bounds are sent as ISO calendar
 dates (`YYYY-MM-DD`).
+
+The exercise route accepts a one-based `page`, `group_id`, and `type` (0 for homework,
+1 for practical work). Its `status` values are 0 expired, 1 checked, 2 under review,
+3 active, and 5 deleted by the teacher. A page contains up to six exercises. See the README
+for the asynchronous iterator and its rate-limit handling.
 
 ## Confirmed response fields
 
@@ -51,7 +57,7 @@ key.
 
 ## Not yet confirmed
 
-The UI exposes homework, library/materials, announcements, rewards, payments, profile documents,
+The UI exposes library/materials, announcements, rewards, payments, profile documents,
 signals, complaints, and marketplace pages. Their exact API paths, payloads, and schemas were not
 safely recoverable from the available browser network surface, so they are not represented by fake
 routes.

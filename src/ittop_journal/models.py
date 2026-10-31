@@ -33,6 +33,40 @@ class UserInfo(JournalModel):
     email: str | None = None
 
 
+class HomeworkStudent(JournalModel):
+    id: int
+    filename: str | None
+    file_path: str | None
+    tmp_file: Any
+    mark: int | float | None
+    creation_time: Date | None
+    stud_answer: Any
+    auto_mark: bool | None
+
+
+class Exercise(JournalModel):
+    id: int
+    id_spec: int
+    subject_source: int
+    subject_id: int
+    id_teach: int
+    id_group: int
+    fio_teach: str
+    theme: str
+    completion_time: Date | None
+    creation_time: Date | None
+    overdue_time: Date | None
+    filename: str | None
+    file_path: str | None
+    comment: str | None
+    name_spec: str
+    status: int
+    common_status: Any
+    homework_stud: HomeworkStudent | None
+    homework_comment: Any
+    cover_image: str | None
+
+
 class ScheduleLesson(JournalModel):
     date: Date
     lesson: int
